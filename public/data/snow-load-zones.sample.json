@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "source": "DIBt – Zuordnung der Schneelastzonen nach Verwaltungsgrenzen (Stand 7. Februar 2023)",
+    "downloadUrl": "https://www.dibt.de/de/aktuelles/meldungen/nachricht-detail/meldung/aktualisiert-zuordnung-der-windlast-und-schneelastzonen-nach-verwaltungsgrenzen",
+    "note": "Diese Beispielliste enthält nur einige Einträge. Bitte durch die vollständige DIBt-Zuordnung ersetzen."
+  },
+  "zones": [
+    {
+      "state": "Nordrhein-Westfalen",
+      "district": "Wirtschaftsregion Ruhrgebiet",
+      "municipality": "Bochum",
+      "zone": "1"
+    },
+    {
+      "state": "Nordrhein-Westfalen",
+      "district": "Wirtschaftsregion Ruhrgebiet",
+      "municipality": "Essen",
+      "zone": "1"
+    },
+    {
+      "state": "Nordrhein-Westfalen",
+      "district": "Wirtschaftsregion Ruhrgebiet",
+      "municipality": "Dortmund",
+      "zone": "1"
+    },
+    {
+      "state": "Nordrhein-Westfalen",
+      "district": "Ennepe-Ruhr-Kreis",
+      "municipality": "Hattingen",
+      "zone": "1"
+    }
+  ]
+}
+
