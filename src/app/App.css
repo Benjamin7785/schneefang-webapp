@@ -5,6 +5,26 @@
   font-weight: 400;
   color: #1f2933;
   background-color: #f5f7fa;
+
+  /* Okabe–Ito Palette (farbsehschwachenfreundlich) */
+  --oi-black: #000000;
+  --oi-orange: #E69F00;
+  --oi-sky: #56B4E9;
+  --oi-blue: #0072B2;
+  --oi-green: #009E73;
+  --oi-yellow: #F0E442;
+  --oi-vermillion: #D55E00;
+  --oi-purple: #CC79A7;
+  --oi-grey: #7F7F7F;
+
+  /* UI Basisfarben aus Palette abgeleitet */
+  --ui-text: #1f2933;
+  --ui-bg: #f5f7fa;
+  --ui-border: #cbd5e1;
+  --ui-primary: var(--oi-blue);
+  --ui-primary-dark: #005b8f;
+  --ui-accent: var(--oi-orange);
+  --ui-muted: #94a3b8;
 }
 
 *,
@@ -236,13 +256,13 @@ button {
 }
 
 .button--primary {
-  background: #1d4ed8;
+  background: var(--ui-primary);
   color: white;
   border-color: transparent;
 }
 
 .button--primary:hover {
-  background: #1e40af;
+  background: var(--ui-primary-dark);
 }
 
 .button--ghost {
@@ -470,11 +490,11 @@ button {
   align-items: center;
   gap: 6px;
   font-size: 0.85rem;
-  color: #1d4ed8;
+  color: var(--ui-primary);
 }
 
 .switch input {
-  accent-color: #1d4ed8;
+  accent-color: var(--ui-primary);
 }
 
 .surface-card__note {
@@ -506,14 +526,14 @@ button {
 }
 
 .diagram__roof {
-  fill: #dbe4f3;
-  stroke: #a8b5ca;
+  fill: #dde4ea;
+  stroke: #9fb0bf;
   stroke-width: 2;
 }
 
 .diagram__snow {
-  fill: rgba(59, 130, 246, 0.3);
-  stroke: rgba(59, 130, 246, 0.8);
+  fill: color-mix(in oklab, var(--oi-sky) 30%, white);
+  stroke: var(--oi-sky);
   stroke-width: 2;
 }
 
@@ -533,19 +553,19 @@ button {
 }
 
 .diagram__guard-post {
-  stroke: #2563eb;
+  stroke: var(--oi-blue);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 .diagram__guard-rail {
-  stroke: #1d4ed8;
+  stroke: var(--oi-blue);
   stroke-width: 4;
   stroke-linecap: round;
 }
 
 .diagram__row {
-  stroke: #f97316;
+  stroke: var(--oi-orange);
   stroke-width: 3;
   stroke-linecap: round;
   opacity: 0.8;
@@ -601,13 +621,13 @@ button {
 }
 
 .diagram__force {
-  stroke: #dc2626;
-  color: #dc2626;
+  stroke: var(--oi-blue);
+  color: var(--oi-blue);
 }
 
 .diagram__force--reaction {
-  stroke: #22c55e;
-  color: #22c55e;
+  stroke: var(--oi-vermillion);
+  color: var(--oi-vermillion);
 }
 
 .diagram__force-arrow-head {
