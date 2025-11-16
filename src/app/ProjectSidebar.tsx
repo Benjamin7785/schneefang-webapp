@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react';
 import { useProjectStore } from '../state/projectStore';
+import { applyTheme, getStoredTheme, setStoredTheme, type AppTheme } from '../utils/theme';
 
 export function ProjectSidebar() {
   const projects = useProjectStore((state) => state.projects);
@@ -6,6 +8,19 @@ export function ProjectSidebar() {
   const selectProject = useProjectStore((state) => state.selectProject);
   const createProject = useProjectStore((state) => state.createProject);
   const deleteProject = useProjectStore((state) => state.deleteProject);
+  const [theme, setTheme] = useState<AppTheme>('standard');
+
+  useEffect(() => {
+    const initial = getStoredTheme();
+    setTheme(initial);
+    applyTheme(initial);
+  }, []);
+
+  const handleThemeChange = (value: AppTheme) => {
+    setTheme(value);
+    setStoredTheme(value);
+    applyTheme(value);
+  };
 
   const handleCreateProject = () => {
     const name = window.prompt('Projektname eingeben:', 'Neues Projekt');
@@ -28,9 +43,20 @@ export function ProjectSidebar() {
           <h1>Schneefang</h1>
           <p className="sidebar__subtitle">Bemessung nach DIN EN 1991-1-3/NA (DE)</p>
         </div>
-        <button className="button button--primary" onClick={handleCreateProject}>
-          + Projekt
-        </button>
+        <div className="sidebar__actions">
+          <select
+            aria-label="Farbschema"
+            value={theme}
+            onChange={(e) => handleThemeChange(e.target.value as AppTheme)}
+            className="button"
+          >
+            <option value="standard">Standard</option>
+            <option value="green">Grüntöne</option>
+          </select>
+          <button className="button button--primary" onClick={handleCreateProject}>
+            + Projekt
+          </button>
+        </div>
       </header>
 
       <ul className="sidebar__list">
