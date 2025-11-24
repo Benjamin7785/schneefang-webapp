@@ -20,6 +20,7 @@ interface ProjectStore {
   selectProject: (projectId: string) => void;
   createProject: (name: string) => void;
   deleteProject: (projectId: string) => void;
+  importProjects: (projectsToImport: Project[]) => void;
   updateProjectLocation: (payload: Partial<Project['location']>) => void;
   setProjectAltitude: (altitude: number | null) => void;
   setProjectNotes: (notes: string) => void;
@@ -121,6 +122,19 @@ export const useProjectStore = create<ProjectStore>((set, _get) => {
         return {
           projects,
           selectedProjectId: selected,
+        };
+      });
+    },
+
+    importProjects: (projectsToImport: Project[]) => {
+      set((state) => {
+        // Füge importierte Projekte zu bestehenden hinzu (IDs werden beibehalten)
+        const mergedProjects = [...state.projects, ...projectsToImport];
+        persist(mergedProjects);
+        return {
+          projects: mergedProjects,
+          // Wähle das erste importierte Projekt aus, falls vorhanden
+          selectedProjectId: projectsToImport.length > 0 ? projectsToImport[0].id : state.selectedProjectId,
         };
       });
     },

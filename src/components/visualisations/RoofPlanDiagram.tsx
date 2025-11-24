@@ -24,7 +24,8 @@ export const RoofPlanDiagram = memo(function RoofPlanDiagram({ data }: RoofPlanD
 
   const holderCount = Math.max(Math.min(Math.round(data.width / data.holderSpacing) + 1, 14), 2);
   const holderSpacingPx = roofWidth / (holderCount - 1);
-  const rowY = offsetY + roofLength / 2;
+  // Halterreihen liegen im unteren Bereich des Daches (Traufe)
+  const rowY = offsetY + roofLength - 18;
 
   return (
     <svg className="diagram diagram--plan" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img">

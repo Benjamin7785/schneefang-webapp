@@ -47,8 +47,8 @@ export function ProjectEditor({ projectId }: ProjectEditorProps) {
     return <p>Projekt nicht gefunden.</p>;
   }
 
-  const handleExport = () => {
-    exportProjectToPdf(project, surfacesWithResults);
+  const handleExport = async () => {
+    await exportProjectToPdf(project, surfacesWithResults);
   };
 
   return (

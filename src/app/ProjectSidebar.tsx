@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useProjectStore } from '../state/projectStore';
 import { applyTheme, getStoredTheme, setStoredTheme, type AppTheme } from '../utils/theme';
+import { exportProjectsToFile, importProjectsFromFile } from '../utils/fileExport';
 
 export function ProjectSidebar() {
   const projects = useProjectStore((state) => state.projects);
@@ -8,6 +9,7 @@ export function ProjectSidebar() {
   const selectProject = useProjectStore((state) => state.selectProject);
   const createProject = useProjectStore((state) => state.createProject);
   const deleteProject = useProjectStore((state) => state.deleteProject);
+  const importProjects = useProjectStore((state) => state.importProjects);
   const [theme, setTheme] = useState<AppTheme>('standard');
 
   useEffect(() => {
@@ -36,6 +38,36 @@ export function ProjectSidebar() {
     }
   };
 
+  const handleSaveProjects = () => {
+    if (projects.length === 0) {
+      alert('Keine Projekte zum Speichern vorhanden.');
+      return;
+    }
+    exportProjectsToFile(projects);
+  };
+
+  const handleLoadProjects = async () => {
+    try {
+      const importedProjects = await importProjectsFromFile();
+      if (importedProjects.length === 0) {
+        alert('Keine gültigen Projekte in der Datei gefunden.');
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `${importedProjects.length} Projekt(e) werden zu den bestehenden Projekten hinzugefügt. Fortfahren?`,
+      );
+      if (confirmed) {
+        importProjects(importedProjects);
+        alert(`${importedProjects.length} Projekt(e) erfolgreich importiert.`);
+      }
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unbekannter Fehler beim Importieren';
+      alert(`Fehler beim Importieren: ${message}`);
+      console.error('Import error:', error);
+    }
+  };
+
   return (
     <aside className="sidebar">
       <header className="sidebar__header">
@@ -53,6 +85,12 @@ export function ProjectSidebar() {
             <option value="standard">Standard</option>
             <option value="green">Grüntöne</option>
           </select>
+          <button className="button" onClick={handleSaveProjects} title="Alle Projekte als JSON-Datei speichern">
+            Speichern
+          </button>
+          <button className="button" onClick={handleLoadProjects} title="Projekte aus JSON-Datei laden">
+            Laden
+          </button>
           <button className="button button--primary" onClick={handleCreateProject}>
             + Projekt
           </button>

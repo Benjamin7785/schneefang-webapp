@@ -335,7 +335,7 @@ export function SurfaceCard({ surface, result, index, location }: SurfaceCardPro
         />
 
         <ResultField
-          label="Empfohlener Halterabstand (m)"
+          label="Maximaler Halterabstand (m)"
           tooltip="Abstand je Halter aus Tragfähigkeit / Linienlast je Reihe. Vergleich mit Herstellerangaben zwingend erforderlich."
           value={result.recommendedHolderSpacing}
           autoValue={result.auto.recommendedHolderSpacing}

@@ -31,8 +31,9 @@ export const RoofSectionDiagram = memo(function RoofSectionDiagram({ data }: Roo
   const roofThickness = 10;
   const eaveTop = { x: eave.x + px * roofThickness, y: eave.y + py * roofThickness };
   const ridgeTop = { x: ridge.x + px * roofThickness, y: ridge.y + py * roofThickness };
-  const eaveSnow = { x: eaveTop.x + px * snowDepth, y: eaveTop.y + py * snowDepth };
-  const ridgeSnow = { x: ridgeTop.x + px * snowDepth, y: ridgeTop.y + py * snowDepth };
+  // Schneepaket liegt OBEN auf dem Dach - verschieben in entgegengesetzte Richtung (negativ)
+  const eaveSnow = { x: eaveTop.x - px * snowDepth, y: eaveTop.y - py * snowDepth };
+  const ridgeSnow = { x: ridgeTop.x - px * snowDepth, y: ridgeTop.y - py * snowDepth };
 
   const guardRows = Math.max(data.guardRows, 1);
 
@@ -52,8 +53,8 @@ export const RoofSectionDiagram = memo(function RoofSectionDiagram({ data }: Roo
         <marker id="dim-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
           <path d="M0,0 L8,4 L0,8 z" className="diagram__dimension-arrow" />
         </marker>
-        <marker id="force-arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
-          <path d="M0,0 L10,5 L0,10 z" className="diagram__force-arrow-head" />
+        <marker id="force-arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" className="diagram__force-arrow-head" />
         </marker>
       </defs>
 
